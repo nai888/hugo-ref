@@ -1,0 +1,15 @@
+{{- $name := .Get "name" | default "" -}}
+{{- $src := .Get "src" | default "" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+<figure class="fig"{{ with $name }} id="fig-{{ . }}"{{ end }}>
+{{- if $src }}
+  <img src="{{ $src }}" alt="{{ $alt }}">
+  <figcaption>{{ $caption }}</figcaption>
+{{- else }}
+  <figcaption>{{ $caption }}</figcaption>
+  {{- with .Inner }}
+    {{ . }}
+  {{- end }}
+{{- end }}
+</figure>

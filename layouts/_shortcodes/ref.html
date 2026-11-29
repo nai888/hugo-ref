@@ -1,0 +1,31 @@
+{{- $name := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $name = .Get "name" -}}
+{{- else -}}
+  {{- $name = .Get 0 -}}
+{{- end -}}
+
+{{- /* Per-type count in document order; nth match = what the CSS counter shows */ -}}
+{{- $num := 0 -}}
+{{- $found := "" -}}
+{{- range $kind, $re := dict
+      "fig" `\{\{[<%]\s*fig(\s[^>]*)?[>%]\}\}`
+      "tab" `\{\{[<%]\s*tab(\s[^>]*)?[>%]\}\}` -}}
+  {{- if eq $found "" -}}
+    {{- range $i, $tag := findRE $re $.Page.RawContent -}}
+      {{- $m := findRE `name="[^"]*"` $tag -}}
+      {{- $n := "" -}}
+      {{- if gt (len $m) 0 -}}
+        {{- $n = strings.TrimPrefix `name="` (index $m 0) | strings.TrimSuffix `"` -}}
+      {{- end -}}
+      {{- if eq $n $name -}}
+        {{- $num = add $i 1 -}}
+        {{- $found = $kind -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if ne $found "" -}}
+<a class="{{ $found }}-ref" href="#{{ $found }}-{{ $name }}">{{ $num }}</a>
+{{- end -}}
