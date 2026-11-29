@@ -1,9 +1,9 @@
 {{- $inner := .Inner -}}
 {{- $name := .Get "name" | default "" -}}
 {{- $caption := .Get "caption" | default "" -}}
-<figure class="tab"{{ with $name }} id="tab-{{ . }}"{{ end }}>
-<figcaption>{{ $caption }}</figcaption>
-{{- with $inner }}
-{{ . | $.Page.RenderString (dict "display" "block") }}
-{{- end }}
+<figure class="tab" {{ with $name }} id="tab-{{ . }}" {{ end }}>
+  <figcaption>{{ $caption }}</figcaption>
+  {{- with $inner }}
+    {{ . | $.Page.RenderString (dict "display" "block") }}
+  {{- end }}
 </figure>
